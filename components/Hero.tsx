@@ -43,9 +43,9 @@ export default function Hero() {
         </div>
 
         <div className="min-w-0 lg:col-span-5">
-          <div className="overflow-hidden rounded-[2px] border border-line bg-surface">
+          <div className="w-full max-w-[240px] overflow-hidden rounded-[2px] border border-line bg-surface">
             <img
-              src="/nour-portrait.jpg"
+              src="/nour-hero.jpg"
               alt="Nour Yahyaoui, full-stack developer from Tunisia"
               className="aspect-square w-full object-cover"
             />
