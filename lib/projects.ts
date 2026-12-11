@@ -218,6 +218,37 @@ export const projects: Project[] = [
     code: "https://github.com/Nour-yahyaoui/env-sentry",
     note: "The five-second daily check: did I mess up my .env today?",
   },
+  {
+    slug: "mosh-workforce",
+    title: "Mosh — Rust-Native AI Workforce OS",
+    description:
+      "A Rust-native AI workforce operating system for building, managing, and operating your own teams of AI agents — not one chatbot, but an ecosystem of them. Two Rust binaries share one Cargo workspace: a streaming chat brain (mosh-brain) and a local workspace (mosh-desk) whose whole UI compiles into the binary, so it needs no Node and no CDN.",
+    status: "Under construction",
+    version: "v0.2.0",
+    tags: [
+      "Rust",
+      "Actix Web",
+      "SSE",
+      "PostgreSQL",
+      "Multi-agent",
+      "Local AI",
+      "GitHub OAuth",
+    ],
+    mainTag: "AI workforce",
+    highlights: [
+      "Two Rust binaries, one workspace — brain (chat/orchestration) and desk (local workspace)",
+      "Streaming SSE chat with model-first routing and multi-key failover",
+      "Runs in the cloud or entirely on your machine with a local model",
+    ],
+    underConstruction: true,
+    liveDemo: "https://mosh-workforce.vercel.app",
+    code: "https://github.com/Nour-yahyaoui/mosh-workforce",
+    note: "Mid-rebuild: a working chat brain plus local workspace today; the agent loop, tools, and memory arrive in later phases.",
+    links: [
+      { label: "Website", href: "https://mosh-workforce.vercel.app", variant: "primary" },
+      { label: "Source code", href: "https://github.com/Nour-yahyaoui/mosh-workforce", variant: "secondary" },
+    ],
+  },
 ];
 
 export const featuredProjects = projects.filter((project) => project.featured);

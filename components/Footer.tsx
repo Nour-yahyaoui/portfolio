@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
   AUTHOR_EMAIL,
+  CODEBERG_URL,
   GITHUB_URL,
   INSTAGRAM_URL,
   LINKEDIN_URL,
@@ -10,6 +11,7 @@ import {
 
 const socials = [
   { label: "GitHub", href: GITHUB_URL },
+  { label: "Codeberg", href: CODEBERG_URL },
   { label: "LinkedIn", href: LINKEDIN_URL },
   { label: "Instagram", href: INSTAGRAM_URL },
   { label: "Email", href: `mailto:${AUTHOR_EMAIL}` },

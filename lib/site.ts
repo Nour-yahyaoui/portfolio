@@ -18,6 +18,8 @@ export const LINKEDIN_HANDLE = "nour-yahyaoui";
 export const INSTAGRAM_URL = "https://instagram.com/nourr_yahyaouiii";
 export const INSTAGRAM_HANDLE = "@nourr_yahyaouiii";
 export const GITHUB_HANDLE = "github.com/Nour-yahyaoui";
+export const CODEBERG_URL = "https://codeberg.org/Nour-yahyaoui";
+export const CODEBERG_HANDLE = "codeberg.org/Nour-yahyaoui";
 
 export const DEFAULT_DESCRIPTION =
   "Nour Yahyaoui is a full-stack developer from Tunisia building secure web products, local AI tools, and VexOS, a Debian-based Linux distribution for developers.";
@@ -78,7 +80,7 @@ export function personJsonLd() {
       "Debian live-build",
       "Developer Tooling",
     ],
-    sameAs: [GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL],
+    sameAs: [GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, CODEBERG_URL],
   };
 }
 
