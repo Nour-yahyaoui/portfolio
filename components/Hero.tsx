@@ -1,4 +1,3 @@
-import LivingScene from "./LivingScene";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -44,7 +43,14 @@ export default function Hero() {
         </div>
 
         <div className="min-w-0 lg:col-span-5">
-          <LivingScene />
+          <div className="overflow-hidden rounded-[2px] border border-line bg-surface">
+            <img
+              src="/nour-portrait.jpg"
+              alt="Nour Yahyaoui, full-stack developer from Tunisia"
+              className="aspect-square w-full object-cover"
+            />
+          </div>
+          <p className="label-mono mt-3 text-ink">Fig. 01 / Nour Yahyaoui</p>
           <p className="label-mono mt-6 border-b border-ink pb-2 text-ink">Behind the work</p>
           <dl>
             {specSheet.map((row) => (

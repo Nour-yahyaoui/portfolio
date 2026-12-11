@@ -468,6 +468,51 @@ export const projectDetails: ProjectDetail[] = [
       { label: "Licence", value: "MIT" },
     ],
   },
+  {
+    slug: "mosh-workforce",
+    tagline: "Build, run, and manage your own team of AI agents — a Rust-native workforce OS, not a single chatbot.",
+    overview: [
+      "Mosh is a Rust-native AI workforce operating system: instead of one assistant, it is an ecosystem for individuals and businesses to build, manage, and operate their own teams of AI agents. The repository is mid-rebuild — what runs today is a working chat brain plus a local workspace, and the README states plainly that every claim it makes is true of the code on that branch.",
+      "It is built as two Rust binaries that share one Cargo workspace. mosh-brain (crates/mosh-server) is the streaming chat and orchestration service; mosh-desk (apps/desk) is the local workspace whose entire UI is compiled into the binary. Neither needs Node.js, and the desk serves no CDN assets — the interface is embedded at compile time.",
+    ],
+    howItWorks: [
+      {
+        title: "A brain that streams and routes",
+        body: "mosh-brain serves streaming chat over SSE with model-first routing and multi-key failover, stores conversations, and exposes orchestration planning at /api/orchestrate/plan. It ships account mode with GitHub sign-in, roughly thirty text and data tools, a WhatsApp webhook, and the Arena Wall queue.",
+      },
+      {
+        title: "A desk that is a real server",
+        body: "mosh-desk is the local workspace: chats, uploaded skills, local memory, an /agents gateway, per-account project folders, conversational Neon SQL review, and the Wall client. It owns its own routes and can run standalone against a remote brain or alongside a local one — it is not a UI library.",
+      },
+      {
+        title: "Two roles, two providers",
+        body: "Planning runs on Groq (GROQ_API_KEY_1); heavy work — code, diffs, refactors — runs on Arena (ARENA_API_KEY_1). Coding falls back to thinking when no Arena key is set, but planning never falls back to the expensive tier. POST /api/providers/test verifies a key without spending anything.",
+      },
+      {
+        title: "Configuration that refuses to be silent",
+        body: "Both services default to GitHub-only sign-in and require PostgreSQL (DATABASE_URL). Missing configuration stops the brain rather than silently exposing anonymous shared data, and the exact desk callback allowlist and an unsafe offline-development switch are documented in AUTH.md.",
+      },
+    ],
+    stack: [
+      { group: "Workspace", items: ["One Cargo workspace", "Stable Rust 1.79+", "No Node.js required"] },
+      { group: "Brain (mosh-brain)", items: ["Actix Web", "SSE streaming", "Model-first routing + multi-key failover", "PostgreSQL", "GitHub OAuth"] },
+      { group: "Desk (mosh-desk)", items: ["Compiled-in HTML/CSS/JS UI (include_str!)", "No CDN, no build step", "Local memory + uploaded skills"] },
+      { group: "Providers", items: ["Groq (planning)", "Arena (code / diffs / refactors)", "Local model support"] },
+    ],
+    engineering: [
+      "Two binaries share one workspace so the brain and desk evolve together, but each owns its responsibilities — the desk is a server in its own right, not a front end bolted onto the brain.",
+      "The UI is embedded into the binary with include_str!, eliminating a Node runtime, a CDN, and a separate build step; editing the interface means editing an HTML, CSS, or JS file, and the build fingerprint changes when any of them does.",
+      "Provider tiers are deliberately asymmetric: cheap planning never gets upgraded to the expensive tier by a fallback, while coding degrades gracefully to thinking when Arena is absent.",
+      "Fail-closed configuration is a security choice, not convenience — a missing DATABASE_URL or OAuth setup stops the brain instead of leaking an open, anonymous instance.",
+    ],
+    facts: [
+      { label: "Latest release", value: "v0.2.0 — Mosh tool ecosystem" },
+      { label: "Runtime", value: "Rust 1.79+, no Node.js" },
+      { label: "Status", value: "Mid-rebuild · agent loop, tools, memory in later phases" },
+      { label: "Sign-in", value: "GitHub OAuth (PostgreSQL required)" },
+      { label: "Deployment", value: "Cloud or fully local model" },
+    ],
+  },
 ];
 
 export function getProjectDetail(slug: string) {
