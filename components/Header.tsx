@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Github, Linkedin, Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
-import { GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
+import { CODEBERG_URL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -90,9 +90,20 @@ export default function Header() {
             aria-label="Nour Yahyaoui on LinkedIn"
             className="hidden h-11 w-11 place-items-center rounded-[2px] border border-line text-mute transition-colors hover:border-linestrong hover:text-ink sm:grid"
           >
-            <Linkedin size={17} aria-hidden="true" />
-          </a>
-          <ThemeToggle />
+              <Linkedin size={17} aria-hidden="true" />
+            </a>
+            <a
+              href={CODEBERG_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Nour Yahyaoui on Codeberg"
+              className="hidden h-11 w-11 place-items-center rounded-[2px] border border-line text-mute transition-colors hover:border-linestrong hover:text-ink sm:grid"
+            >
+              <svg viewBox="0 0 24 24" width={17} height={17} fill="currentColor" aria-hidden="true">
+                <path d="M11.999.747A11.974 11.974 0 0 0 0 12.75c0 2.254.635 4.465 1.833 6.376L11.837 6.19c.072-.092.251-.092.323 0l4.178 5.402h-2.992l.065.239h3.113l.882 1.138h-3.674l.103.374h3.86l.777 1.003h-4.358l.135.483h4.593l.695.894h-5.038l.165.589h5.326l.609.785h-5.717l.182.65h6.038l.562.727h-6.397l.183.65h6.717A12.003 12.003 0 0 0 24 12.75 11.977 11.977 0 0 0 11.999.747zm3.654 19.104.182.65h5.326c.173-.204.353-.433.513-.65zm.385 1.377.18.65h3.563c.233-.198.485-.428.712-.65zm.383 1.377.182.648h1.203c.356-.204.685-.412 1.042-.648zz" />
+              </svg>
+            </a>
+            <ThemeToggle />
           <button
             ref={menuButtonRef}
             type="button"
